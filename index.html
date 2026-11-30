@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Il primo compleanno di Camilla</title>
   <meta property="og:title" content="Il primo compleanno di Camilla 🎄">
-  <meta property="og:description" content="Festeggiamo insieme il mio primo compleanno! 12 dicembre, ore 15:30.">
+  <meta property="og:description" content="Festeggiamo insieme! 12 dicembre, ore 15:30, Hobbiville allo Scalo Milano.">
   <meta property="og:image" content="https://eliopiazzolla-art.github.io/compleanno-camilla/invito.png">
   <meta property="og:image:secure_url" content="https://eliopiazzolla-art.github.io/compleanno-camilla/invito.png">
   <meta property="og:image:type" content="image/png">
@@ -19,101 +19,106 @@
       display: flex; justify-content: center; align-items: flex-start;
       font-family: Arial, sans-serif;
     }
-    .card-container { position: relative; width: 100%; max-width: 512px; }
-    .card-image { width: 100%; height: auto; display: block; }
-    .link-area { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .link-area:active { transform: scale(.97); }
-    /* Coordinate are relative to the invitation image */
-    .btn-location { left: 28%; top: 69%; width: 44%; height: 7.5%; border-radius: 40px; }
-    .btn-si { left: 8%; top: 85.7%; width: 40%; height: 6%; border-radius: 45px; }
-    .btn-no { left: 52%; top: 85.7%; width: 40%; height: 6%; border-radius: 45px; }
+    .card { position: relative; width: 100%; max-width: 512px; }
+    .card img { width: 100%; height: auto; display: block; }
+    .hotspot { position: absolute; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hotspot:active { transform: scale(.97); }
+    /* Location badge in the lower information row */
+    .location { left: 67%; top: 65.5%; width: 30%; height: 14%; border-radius: 30px; }
+    /* RSVP buttons at the bottom of the invitation */
+    .yes { left: 4%; top: 87%; width: 46%; height: 8.5%; border-radius: 48px; }
+    .no { left: 51%; top: 87%; width: 46%; height: 8.5%; border-radius: 48px; }
     .modal {
       display: none; position: fixed; z-index: 10; inset: 0;
-      background: rgba(30,20,15,.62); justify-content: center; align-items: center;
-      padding: 18px;
+      background: rgba(35, 25, 20, .62); justify-content: center;
+      align-items: center; padding: 18px;
     }
     .modal-content {
       width: 100%; max-width: 380px; background: #fffaf0; padding: 25px;
       border-radius: 22px; text-align: center; box-shadow: 0 8px 28px #0003;
       border: 2px solid #e8c48d;
     }
-    h3 { color: #b92b32; margin-bottom: 12px; font-family: Georgia,serif; font-size: 1.45rem; }
+    h3 { color: #c83d58; margin-bottom: 12px; font-family: Georgia,serif; font-size: 1.45rem; }
     p { color: #665044; font-size: .95rem; line-height: 1.45; margin-bottom: 16px; }
-    .counter-group {
+    .counter {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px; background: #f9eee5; padding: 10px 14px;
       border-radius: 12px; border: 1px solid #e8c4b8;
     }
-    .counter-group label { font-weight: bold; color: #665044; }
+    .counter label { font-weight: bold; color: #665044; }
     select { padding: 7px 12px; border-radius: 8px; border: 1px solid #d36a88; font-size: 1rem; background: white; }
-    .btn-confirm, .btn-close {
+    .confirm, .close {
       border: 0; border-radius: 24px; padding: 12px 18px; font-weight: bold;
       cursor: pointer; width: 100%; font-size: .95rem; margin-top: 8px;
     }
-    .btn-confirm { background: #c83d58; color: white; }
-    .btn-close { background: #8caa9c; color: white; }
+    .confirm { background: #c83d58; color: white; }
+    .close { background: #8caa9c; color: white; }
   </style>
 </head>
 <body>
-  <main class="card-container">
-    <img src="invito.png" alt="Invito al primo compleanno di Camilla" class="card-image">
+  <main class="card">
+    <img src="invito.png" alt="Invito al primo compleanno di Camilla">
 
-    <!-- Il collegamento apre la posizione generale dello Scalo Milano.
-         Il punto preciso dello spazio bimbi e il modello 3D saranno aggiunti
-         quando verranno forniti. -->
-    <a class="link-area btn-location"
-       href="https://www.google.com/maps/search/?api=1&query=Scalo+Milano+Outlet+%26+More"
-       target="_blank" rel="noopener" title="Apri la posizione dello Scalo Milano"></a>
+    <a class="hotspot location"
+       href="https://www.google.com/maps/search/?api=1&query=Hobbiville+Scalo+Milano"
+       target="_blank" rel="noopener"
+       aria-label="Apri Hobbiville allo Scalo Milano su Google Maps"
+       title="Hobbiville – Scalo Milano"></a>
 
-    <button class="link-area btn-si" aria-label="Sì, parteciperò"
-            onclick="openModal('rsvpModal')" style="background:transparent;border:0"></button>
+    <button class="hotspot yes" aria-label="Sì, parteciperò"
+            onclick="openModal()" style="background:transparent;border:0"></button>
 
-    <a class="link-area btn-no"
+    <a class="hotspot no"
        href="https://wa.me/393293073918?text=Mi%20dispiace%2C%20non%20potr%C3%B2%20partecipare%20al%20primo%20compleanno%20di%20Camilla."
-       target="_blank" rel="noopener" title="Mi dispiace, non potrò"></a>
+       target="_blank" rel="noopener"
+       aria-label="Mi dispiace, non potrò"></a>
   </main>
 
   <div id="rsvpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
     <div class="modal-content">
       <h3 id="rsvpTitle">Ci sarete? 🎄</h3>
       <p>Indicate in quanti festeggerete con Camilla:</p>
-      <div class="counter-group">
+      <div class="counter">
         <label for="adults">Adulti:</label>
         <select id="adults">
           <option value="1">1</option><option value="2" selected>2</option>
           <option value="3">3</option><option value="4">4</option><option value="5">5</option>
         </select>
       </div>
-      <div class="counter-group">
+      <div class="counter">
         <label for="children">Bambini:</label>
         <select id="children">
           <option value="0" selected>0</option><option value="1">1</option>
           <option value="2">2</option><option value="3">3</option><option value="4">4</option>
         </select>
       </div>
-      <button class="btn-confirm" onclick="sendWhatsappRSVP()">Conferma e invia su WhatsApp 📲</button>
-      <button class="btn-close" onclick="closeModal('rsvpModal')">Annulla</button>
+      <button class="confirm" onclick="sendRSVP()">Conferma e invia su WhatsApp 📲</button>
+      <button class="close" onclick="closeModal()">Annulla</button>
     </div>
   </div>
 
   <script>
-    const mioNumero = "393293073918";
-    function openModal(id) { document.getElementById(id).style.display = "flex"; }
-    function closeModal(id) { document.getElementById(id).style.display = "none"; }
-    function sendWhatsappRSVP() {
+    const whatsappNumber = "393293073918";
+    function openModal() {
+      document.getElementById("rsvpModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("rsvpModal").style.display = "none";
+    }
+    function sendRSVP() {
       const adults = document.getElementById("adults").value;
       const children = document.getElementById("children").value;
       let message = `Ciao! Parteciperemo al primo compleanno di Camilla! Saremo ${adults} adulti`;
       if (Number(children) > 0) message += ` e ${children} bambini`;
       message += ".";
-      window.open(`https://wa.me/${mioNumero}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-      closeModal("rsvpModal");
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      closeModal();
     }
     window.addEventListener("click", event => {
-      if (event.target.classList.contains("modal")) event.target.style.display = "none";
+      if (event.target.id === "rsvpModal") closeModal();
     });
     window.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeModal("rsvpModal");
+      if (event.key === "Escape") closeModal();
     });
   </script>
 </body>
