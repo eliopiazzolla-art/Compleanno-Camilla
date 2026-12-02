@@ -6,11 +6,11 @@
   <title>Il primo compleanno di Camilla</title>
   <meta property="og:title" content="Il primo compleanno di Camilla 🎄">
   <meta property="og:description" content="">
-  <meta property="og:image" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/invito.png?v=4">
-  <meta property="og:image:secure_url" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/invito.png?v=4">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1536">
+  <meta property="og:image" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/anteprima.jpg">
+  <meta property="og:image:secure_url" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/anteprima.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="900">
   <meta property="og:url" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/">
   <meta property="og:type" content="website">
   <style>
@@ -20,13 +20,13 @@
       display: flex; justify-content: center; align-items: center;
       font-family: Arial, sans-serif;
     }
-    .card { position: relative; width: 100%; max-width: 640px; height: 100vh; height: 100dvh; max-height: 960px; }
-    .card img { width: 100%; height: 100%; display: block; object-fit: fill; }
-    @media (min-width: 650px) { .card { width: min(640px, 66.6667dvh); } }
+    .card { position: relative; width: 100%; max-width: 640px; max-width: min(640px, 66.6667vh); max-width: min(640px, 66.6667dvh); }
+    .card img { width: 100%; height: auto; display: block; }
+    body { min-height: 100dvh; }
     .hotspot { position: absolute; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .hotspot:active { transform: scale(.97); }
     /* Location badge in the lower information row */
-    .location { left: 65%; top: 61%; width: 32%; height: 18%; border-radius: 30px; }
+    .location { left: 65%; top: 60%; width: 32%; height: 18.5%; border-radius: 30px; }
     /* RSVP buttons at the bottom of the invitation */
     .yes { left: 3%; top: 88%; width: 47%; height: 9%; border-radius: 48px; }
     .no { left: 50%; top: 88%; width: 47%; height: 9%; border-radius: 48px; }
@@ -59,7 +59,7 @@
 </head>
 <body>
   <main class="card">
-    <img src="invito.png?v=4" alt="Invito al primo compleanno di Camilla">
+    <img src="compleanno.webp" width="1024" height="1536" fetchpriority="high" alt="Invito al primo compleanno di Camilla">
 
     <a class="hotspot location"
        href="https://www.google.com/maps/search/?api=1&query=Scalo+Milano+Outlet+%26+More"
