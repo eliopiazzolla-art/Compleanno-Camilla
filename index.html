@@ -2,25 +2,27 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Il primo compleanno di Camilla</title>
   <meta property="og:title" content="Il primo compleanno di Camilla 🎄">
-  <meta property="og:description" content="Festeggiamo insieme! 12 dicembre, ore 15:30, Hobbiville allo Scalo Milano.">
-  <meta property="og:image" content="https://eliopiazzolla-art.github.io/compleanno-camilla/invito.png">
-  <meta property="og:image:secure_url" content="https://eliopiazzolla-art.github.io/compleanno-camilla/invito.png">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/invito.png?v=4">
+  <meta property="og:image:secure_url" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/invito.png?v=4">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="1536">
+  <meta property="og:url" content="https://eliopiazzolla-art.github.io/Compleanno-Camilla/">
   <meta property="og:type" content="website">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; min-height: 100vh; background: #fff8eb;
-      display: flex; justify-content: center; align-items: flex-start;
+      display: flex; justify-content: center; align-items: center;
       font-family: Arial, sans-serif;
     }
-    .card { position: relative; width: 100%; max-width: 512px; }
-    .card img { width: 100%; height: auto; display: block; }
+    .card { position: relative; width: 100%; max-width: 640px; height: 100vh; height: 100dvh; max-height: 960px; }
+    .card img { width: 100%; height: 100%; display: block; object-fit: fill; }
+    @media (min-width: 650px) { .card { width: min(640px, 66.6667dvh); } }
     .hotspot { position: absolute; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .hotspot:active { transform: scale(.97); }
     /* Location badge in the lower information row */
@@ -57,7 +59,7 @@
 </head>
 <body>
   <main class="card">
-    <img src="invito.png" alt="Invito al primo compleanno di Camilla">
+    <img src="invito.png?v=4" alt="Invito al primo compleanno di Camilla">
 
     <a class="hotspot location"
        href="https://www.google.com/maps/search/?api=1&query=Scalo+Milano+Outlet+%26+More"
@@ -108,8 +110,8 @@
     function sendRSVP() {
       const adults = document.getElementById("adults").value;
       const children = document.getElementById("children").value;
-      let message = `Ciao! Parteciperemo al primo compleanno di Camilla! Saremo ${adults} adulti`;
-      if (Number(children) > 0) message += ` e ${children} bambini`;
+      let message = `Ciao! Parteciperemo al primo compleanno di Camilla! Saremo ${adults} ${Number(adults) === 1 ? "adulto" : "adulti"}`;
+      if (Number(children) > 0) message += ` e ${children} ${Number(children) === 1 ? "bambino" : "bambini"}`;
       message += ".";
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
       closeModal();
